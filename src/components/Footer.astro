@@ -1,5 +1,5 @@
 ---
-import { SITE_AUTHOR, SITE_TITLE } from '../consts';
+import { SITE_TITLE } from '../consts';
 ---
 
 <footer class="site-footer">
@@ -13,14 +13,6 @@ import { SITE_AUTHOR, SITE_TITLE } from '../consts';
         <a href="/Peter-blog/">首页</a>
         <a href="/Peter-blog/series">专题</a>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p class="busuanzi-stats">
-        <span id="busuanzi_container_site_pv">
-          总访问量 <span id="busuanzi_value_site_pv">--</span> 次
-        </span>
-      </p>
-      <p>© {new Date().getFullYear()} {SITE_AUTHOR}</p>
     </div>
   </div>
 </footer>
@@ -38,7 +30,6 @@ import { SITE_AUTHOR, SITE_TITLE } from '../consts';
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 2rem;
   }
 
   .footer-logo {
@@ -67,25 +58,6 @@ import { SITE_AUTHOR, SITE_TITLE } from '../consts';
 
   .footer-links a:hover {
     color: var(--color-accent);
-  }
-
-  .footer-bottom {
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    border-top: 1px solid var(--color-border-light);
-    padding-top: 1.5rem;
-  }
-
-  .busuanzi-stats {
-    margin-bottom: 0.4rem;
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-  }
-
-  .stats-divider {
-    margin: 0 0.6rem;
-    opacity: 0.6;
   }
 
   @media (max-width: 768px) {
