@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { post, featured = false } = Astro.props;
-const { title, description, pubDate, heroImage, tags, series } = post.data;
+const { title, description, pubDate, heroImage, series } = post.data;
 
 function formatDate(date: Date) {
   return new Date(date).toLocaleDateString('zh-CN', {
@@ -31,11 +31,6 @@ function formatDate(date: Date) {
       <p class="card-description">{description}</p>
       <div class="card-meta">
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        {tags.length > 0 && (
-          <span class="card-tags">
-            {tags.slice(0, 3).map(tag => `#${tag}`).join(' ')}
-          </span>
-        )}
       </div>
     </div>
   </a>
@@ -122,10 +117,6 @@ function formatDate(date: Date) {
     align-items: center;
     font-size: 0.8rem;
     color: var(--color-text-muted);
-  }
-
-  .card-tags {
-    font-size: 0.75rem;
   }
 
   .post-card.featured {

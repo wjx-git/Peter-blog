@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import TagCloud from '../components/TagCloud.astro';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -54,15 +53,10 @@ const seriesList = Object.entries(seriesMap)
     <div class="container">
       <h2 class="section-title">最新文章</h2>
       <div class="post-grid">
-        {regularPosts.slice(0, 6).map(post => (
+        {regularPosts.map(post => (
           <PostCard post={post} />
         ))}
       </div>
-      {regularPosts.length > 6 && (
-        <div class="view-more">
-          <a href="/Peter-blog/tags" class="btn">浏览全部文章</a>
-        </div>
-      )}
     </div>
   </section>
 
@@ -81,13 +75,6 @@ const seriesList = Object.entries(seriesMap)
       </div>
     </section>
   )}
-
-  <section class="tags">
-    <div class="container">
-      <h2 class="section-title">标签</h2>
-      <TagCloud />
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -138,28 +125,6 @@ const seriesList = Object.entries(seriesMap)
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .view-more {
-    text-align: center;
-    margin-top: 2.5rem;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 0.7rem 2rem;
-    border: 1.5px solid var(--color-accent);
-    color: var(--color-accent);
-    border-radius: 100px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: all 0.2s ease;
-  }
-
-  .btn:hover {
-    background-color: var(--color-accent);
-    color: #fff;
-    text-decoration: none;
-  }
-
   .series {
     padding: 2rem 0;
   }
@@ -199,10 +164,6 @@ const seriesList = Object.entries(seriesMap)
   .series-count {
     font-size: 0.85rem;
     color: var(--color-text-muted);
-  }
-
-  .tags {
-    padding: 2rem 0 4rem;
   }
 
   @media (max-width: 1024px) {

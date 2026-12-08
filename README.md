@@ -12,18 +12,15 @@ history-blog/
 │   ├── components/           # UI 组件
 │   │   ├── Header.astro      # 顶部导航栏（Logo + 导航链接 + 主题切换）
 │   │   ├── Footer.astro      # 页脚（站点信息 + 链接）
-│   │   ├── PostCard.astro    # 文章卡片（首页/标签页的文章预览卡片）
-│   │   ├── TagCloud.astro    # 标签云（按文章数量调整字号）
+│   │   ├── PostCard.astro    # 文章卡片（首页的文章预览卡片）
 │   │   ├── ThemeToggle.astro # 主题切换按钮（浅色/羊皮纸/深色三态循环）
 │   │   └── ReadingProgress.astro  # 顶部阅读进度条
 │   ├── layouts/
 │   │   ├── BaseLayout.astro  # 基础布局（所有页面共用：HTML 骨架、SEO、主题初始化）
-│   │   └── PostLayout.astro  # 文章页布局（标题区、头图、元信息、首字下沉、标签、上下篇）
+│   │   └── PostLayout.astro  # 文章页布局（标题区、头图、元信息、首字下沉、上下篇）
 │   ├── pages/                # 路由页面（Astro 文件路径即 URL 路径）
-│   │   ├── index.astro       # 首页：精选文章 + 最新文章 + 专题系列 + 标签云
+│   │   ├── index.astro       # 首页：精选文章 + 最新文章 + 专题系列
 │   │   ├── posts/[...slug].astro  # 文章详情页（动态路由，根据 slug 渲染对应文章）
-│   │   ├── tags/index.astro  # 标签总览页：全部标签云 + 全部文章列表
-│   │   ├── tags/[tag].astro  # 单标签页（动态路由，如 /tags/明朝）
 │   │   ├── series.astro      # 专题系列页：按 series 字段聚合的文章组
 │   │   └── 404.astro         # 404 页面
 │   ├── content/posts/        # Markdown 文章存放目录
@@ -44,7 +41,6 @@ history-blog/
 | **三种阅读模式** | 浅色 / 羊皮纸（sepia）/ 深色，切换后自动保存到 localStorage |
 | **阅读进度条** | 页面顶部细线，随滚动实时显示阅读进度 |
 | **首字下沉** | 文章正文首字 3.2em 大字号下沉，营造杂志感 |
-| **标签系统** | 自由打标签，自动生成标签云和单标签聚合页 |
 | **专题系列** | 给多篇文章添加相同 `series` 字段，自动在专题页聚合展示 |
 | **精选文章** | `featured: true` 的文章在首页顶部以大卡片展示 |
 | **响应式布局** | 桌面三栏 → 平板两栏 → 手机单栏自适应 |
@@ -65,7 +61,6 @@ description: "文章摘要"          # 必填，字符串，用于卡片和 SEO
 pubDate: 2024-05-20            # 必填，发布日期（ISO 格式）
 heroImage: "https://..."       # 可选，头图 URL。不填则卡片无图
 updatedDate: 2024-05-25        # 可选，更新日期
-tags: ["明朝", "政治", "书评"]  # 可选，字符串数组，自由标签
 series: "专题名称"              # 可选，相同 series 的文章自动聚合成专题
 seriesOrder: 1                 # 可选，专题内文章排序（数字越小越靠前）
 featured: false                # 可选，true = 首页精选大卡片展示
@@ -82,7 +77,6 @@ draft: false                   # 可选，true = 构建时排除，不发布
 | `pubDate` | `Date` | 是 | 发布日期 |
 | `updatedDate` | `Date` | 否 | 更新日期，显示在发布日期旁 |
 | `heroImage` | `string` | 否 | 头图 URL。建议宽度 1200px 以上 |
-| `tags` | `string[]` | 否 | 标签数组，自动生成标签页 |
 | `series` | `string` | 否 | 专题名称，相同值的文章自动聚合 |
 | `seriesOrder` | `number` | 否 | 专题内排序优先级 |
 | `featured` | `boolean` | 否 | 是否首页精选，默认 `false` |
@@ -164,7 +158,7 @@ jobs:
 
 ### 1. 搜索功能
 - **状态**：已安装 `fuse.js`，尚未接入页面
-- **建议**：在 `tags/index.astro` 或新增 `/search` 页面加入前端搜索框，对文章标题/描述/标签进行模糊匹配
+- **建议**：新增 `/search` 页面并加入前端搜索框，对文章标题和描述进行模糊匹配
 - **参考**：Fuse.js 官方文档 + Astro 客户端脚本
 
 ### 2. 评论系统
