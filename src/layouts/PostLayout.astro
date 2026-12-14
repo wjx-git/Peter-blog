@@ -48,13 +48,13 @@ function formatDate(date: Date) {
               阅读 <span id="busuanzi_value_page_pv">--</span>
             </span>
           </div>
+          {heroImage && (
+            <div class="hero-image-wrapper">
+              <img src={heroImage} alt={title} class="hero-image" />
+            </div>
+          )}
         </div>
       </div>
-      {heroImage && (
-        <div class="hero-image-wrapper">
-          <img src={heroImage} alt={title} class="hero-image" />
-        </div>
-      )}
     </header>
 
     <div class="container">
